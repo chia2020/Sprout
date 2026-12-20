@@ -2,14 +2,14 @@
 api:
 	cd backend && uvicorn app.main:app --reload
 web:
-	npm run dev
+	cd ui_for_now && pnpm dev
 migrate:
 	cd backend && alembic upgrade head
 test:
 	cd backend && pytest
 lint:
 	cd backend && ruff check app tools tests
-	npm run build
+	cd ui_for_now && pnpm build
 import-library:
 	cd backend && python -m tools.import_library
 dev:
