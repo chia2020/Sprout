@@ -18,6 +18,6 @@ The Sprout UI source lives in `ui_for_now/` and builds with Nitro's `cloudflare_
 
 - Root directory: repository root (leave this blank or set it to `.`)
 - Build command: `npm run build`
-- Deploy command: `npm run deploy:worker`
+- Deploy command: `npx wrangler deploy`
 
-The root `package.json` installs the locked UI dependencies and forwards the commands to `ui_for_now/`. The root `.nvmrc` pins Node to the minimum version required by the app. Workers Builds settings are not read from `wrangler.jsonc`. Set `BETTER_AUTH_SECRET` and a persistent `DATABASE_URL` in the Worker's **Settings > Variables and Secrets** as runtime secrets before enabling authenticated or database-backed features. Do not put these values in repository files or build-time variables.
+The root `package.json` installs the locked UI dependencies and forwards the build to `ui_for_now/`. After the build, `.wrangler/deploy/config.json` redirects root-level Wrangler commands to Nitro's generated Worker config in `ui_for_now/.output/server/`; this prevents Wrangler from auto-detecting and deploying the legacy `.legacy-ui` static site. The root `.nvmrc` pins Node to the minimum version required by the app. Workers Builds settings are not read from `wrangler.jsonc`. Set `BETTER_AUTH_SECRET` and a persistent `DATABASE_URL` in the Worker's **Settings > Variables and Secrets** as runtime secrets before enabling authenticated or database-backed features. Do not put these values in repository files or build-time variables.
