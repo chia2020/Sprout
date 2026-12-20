@@ -14,10 +14,10 @@ Until the privacy endpoints and scheduled hard-delete job are implemented, delet
 
 ## Cloudflare Workers UI
 
-The Sprout UI source lives in `ui_for_now/` and builds with Nitro's `cloudflare_module` preset. In the Cloudflare dashboard, open **Workers & Pages**, select the Worker, then go to **Settings > Build** and set:
+The Sprout UI source lives in `ui_for_now/` and builds with Nitro's `cloudflare_module` preset. The repository root has npm scripts that forward to this app. In the Cloudflare dashboard, open **Workers & Pages**, select the Worker, then go to **Settings > Build** and set:
 
-- Root directory: `ui_for_now`
-- Build command: `pnpm build`
-- Deploy command: `pnpm deploy:worker`
+- Root directory: repository root (leave this blank or set it to `.`)
+- Build command: `npm run build`
+- Deploy command: `npm run deploy:worker`
 
-These are Workers Builds settings and are not read from `wrangler.jsonc`; the repository root intentionally has no `package.json`. Set `BETTER_AUTH_SECRET` and a persistent `DATABASE_URL` in the Worker's **Settings > Variables and Secrets** as runtime secrets before enabling authenticated or database-backed features. Do not put these values in repository files or build-time variables.
+The root `package.json` installs the locked UI dependencies and forwards the commands to `ui_for_now/`. The root `.nvmrc` pins Node to the minimum version required by the app. Workers Builds settings are not read from `wrangler.jsonc`. Set `BETTER_AUTH_SECRET` and a persistent `DATABASE_URL` in the Worker's **Settings > Variables and Secrets** as runtime secrets before enabling authenticated or database-backed features. Do not put these values in repository files or build-time variables.
