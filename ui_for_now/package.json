@@ -7,7 +7,7 @@
   "scripts": {
     "migrate:production": "tsx scripts/migrate-production.ts && pnpm db:migrate",
     "dev": "agent-native dev",
-    "build": "NITRO_PRESET=cloudflare_module agent-native build && node scripts/prepare-cloudflare-worker.mjs",
+    "build": "react-router build",
     "start": "agent-native start",
     "typecheck": "agent-native typecheck",
     "action": "agent-native action",
@@ -16,7 +16,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "agent-native db-migrate",
     "agent-native:doctor": "agent-native doctor",
-    "deploy:worker": "npx --yes wrangler deploy"
+    "deploy:pages": "npx --yes wrangler pages deploy build/client --project-name sprout"
   },
   "dependencies": {
     "@agent-native/agentkit": "0.226.0",

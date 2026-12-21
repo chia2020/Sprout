@@ -7,6 +7,6 @@
   },
   "scripts": {
     "build": "npm exec --yes --package=pnpm@10.14.0 -c 'pnpm --dir ui_for_now install --frozen-lockfile && pnpm --dir ui_for_now run build'",
-    "deploy:worker": "npm exec --yes --package=pnpm@10.14.0 -c 'pnpm --dir ui_for_now run deploy:worker'"
+    "deploy:pages": "npm exec --yes --package=pnpm@10.14.0 -c 'pnpm --dir ui_for_now run deploy:pages'"
   }
 }
