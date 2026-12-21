@@ -18,6 +18,6 @@ The Sprout UI source lives in `ui_for_now/` and is deployed as static Worker ass
 
 - Root directory: repository root (leave blank or set to `.`)
 - Build command: `npm run build`
-- Deploy command: `npx wrangler deploy`
+- Deploy command: `npm run deploy:worker`
 
 The root `package.json` installs the locked UI dependencies and forwards the build to `ui_for_now/`. The root Wrangler redirect points to `ui_for_now/wrangler.jsonc`, which serves `build/client` through Workers Assets and handles unknown paths with its SPA fallback. Do not add a Pages-style `_redirects` file; Workers Assets already performs the fallback. The root `.nvmrc` pins Node to the version required by the app. This static preview needs no Worker secrets or database bindings. Add backend/auth configuration only when that integration is implemented.
