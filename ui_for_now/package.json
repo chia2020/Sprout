@@ -16,7 +16,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "agent-native db-migrate",
     "agent-native:doctor": "agent-native doctor",
-    "deploy:pages": "npx --yes wrangler pages deploy build/client --project-name sprout"
+    "deploy:worker": "npx --yes wrangler deploy"
   },
   "dependencies": {
     "@agent-native/agentkit": "0.226.0",

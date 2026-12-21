@@ -12,12 +12,12 @@ Not ready for production. Cloud Run, Cloudflare Workers, Worker secrets, backups
 
 Until the privacy endpoints and scheduled hard-delete job are implemented, deletion is not supported by this API. A pilot operator must remove the Supabase Auth user manually after verifying the request and preserve the required audit record.
 
-## Cloudflare Pages static UI preview
+## Cloudflare Workers static UI preview
 
-The Sprout UI source lives in `ui_for_now/` and is deployed as a static React Router client build. No API, auth secret or database is needed for this preview. In Cloudflare **Workers & Pages**, create/select a **Pages** project connected to this repository and set:
+The Sprout UI source lives in `ui_for_now/` and is deployed as static Worker assets from the React Router client build. No API, auth secret or database is needed for this preview. In Cloudflare **Workers & Pages**, select the Worker connected to this repository and set:
 
 - Root directory: repository root (leave blank or set to `.`)
 - Build command: `npm run build`
-- Build output directory: `ui_for_now/build/client`
+- Deploy command: `npx wrangler deploy`
 
-The root `package.json` installs the locked UI dependencies and forwards the build to `ui_for_now/`. The app builds with SSR disabled; Cloudflare Pages serves `build/client` directly and `_redirects` sends client routes to `index.html`. The root `.nvmrc` pins Node to the version required by the app. The old Worker build path is not used for this static preview. Add backend/auth configuration only when that integration is implemented.
+The root `package.json` installs the locked UI dependencies and forwards the build to `ui_for_now/`. The root Wrangler redirect points to `ui_for_now/wrangler.jsonc`, which serves `build/client` through Workers Assets and routes unknown paths to the SPA entry point. The root `.nvmrc` pins Node to the version required by the app. This static preview needs no Worker secrets or database bindings. Add backend/auth configuration only when that integration is implemented.
