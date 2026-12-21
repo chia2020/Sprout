@@ -1,19 +1,20 @@
 {
-  "name": "App",
-  "short_name": "App",
-  "description": "Agent-Native app starter ready to customize",
-  "start_url": "./",
-  "background_color": "#111111",
-  "theme_color": "#18181B",
+  "name": "Sprout",
+  "short_name": "Sprout",
+  "description": "Early autism support at home",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7ef",
+  "theme_color": "#f8f7ef",
   "icons": [
     {
-      "src": "icon-192.svg",
-      "sizes": "192x192",
+      "src": "/images/sprout-logo.svg",
+      "sizes": "any",
       "type": "image/svg+xml"
     },
     {
-      "src": "icon-512.svg",
-      "sizes": "512x512",
+      "src": "/images/sprout-logo.svg",
+      "sizes": "any",
       "type": "image/svg+xml"
     }
   ]

@@ -1,15 +1,15 @@
 # Sprout
 
-The current Sprout web UI is in [`ui_for_now/`](ui_for_now/). It uses React Router and Nitro and deploys to Cloudflare Workers.
+This repository contains the Sprout UI and a separate FastAPI backend. The current Cloudflare Worker deployment serves only the static React UI from `ui_for_now/dist`; it does not run the API or connect to a database.
 
-## Local development
+## UI
 
-- API: install `backend[dev]`, then run `make api`.
-- UI: from `ui_for_now/`, run `pnpm install` and `pnpm dev`.
-- Production build: from `ui_for_now/`, run `pnpm build` (Nitro's `cloudflare_module` preset).
+```sh
+npm run build
+```
 
-## Cloudflare Workers Builds
+Workers Builds uses the repository root, `npm run build`, and `npm run deploy:worker`. No Worker secrets or database bindings are required for the public landing pages.
 
-Set the Workers Build root directory to `ui_for_now`, build command to `pnpm build`, and deploy command to `pnpm deploy:worker`. Set `BETTER_AUTH_SECRET` and a persistent `DATABASE_URL` as Worker secrets before enabling authenticated or database-backed features.
+## API
 
-The previous root Vite UI is retained under `.legacy-ui/` and is not used by the active build.
+The backend source is in `backend/` and is not included in the current UI deployment. See `docs/BUILD_PLAN.md` and `docs/RUNBOOK.md` for the planned backend architecture and its current status.
