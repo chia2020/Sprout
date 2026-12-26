@@ -1,12 +1,6 @@
-node_modules
-dist
+node_modules/
+dist/
 .env
 .env.local
-
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ruff_cache/
-.venv/
-.env.development.local
-.wrangler/state/
+.DS_Store
+.wrangler/

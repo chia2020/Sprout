@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@source "./**/*.{ts,tsx}";
+
+:root {
+  --background: 45 100% 97%;
+  --foreground: 336 47% 18%;
+  --primary: 336 100% 33%;
+  --secondary: 57 78% 81%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
