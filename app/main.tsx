@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 
+import "./global.css";
 import HomeRoute from "./routes/_index";
 import ExploreRoute from "./routes/explore";
 

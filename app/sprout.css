@@ -32,6 +32,11 @@
   font-weight: 800;
 }
 
+.sprout a:not(.sp-button) {
+  color: inherit;
+  text-decoration: none;
+}
+
 .sprout a:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
