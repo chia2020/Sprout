@@ -176,7 +176,6 @@ export default function SproutLanding() {
             </p>
             <div className="sp-plan-head">
               <h2>This week’s plan</h2>
-              <span>2 activities</span>
             </div>
             <ul>
               {PLAN.map(([title, meta], index) => (
