@@ -272,27 +272,31 @@
 }
 .sp-plan-head {
   display: flex;
-  height: calc(105 * var(--u));
   margin-top: calc(21 * var(--u));
+  padding-bottom: calc(18 * var(--u));
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: flex-end;
   border-bottom: max(1px, 1 * var(--u)) solid var(--cherry);
   height: auto;
   min-height: calc(105 * var(--u));
-  align-items: flex-start;
   gap: calc(16 * var(--u));
 }
+
 .sp-plan-head h2 {
+  margin: 0;
   font-size: calc(45 * var(--u));
   line-height: 0.98;
   min-width: 0;
   max-width: calc(430 * var(--u));
   text-wrap: balance;
 }
+
 .sp-plan-head span {
-  margin-top: calc(17 * var(--u));
+  margin-top: 0;
+  padding-bottom: calc(4 * var(--u));
   font-size: max(12px, 19 * var(--u));
   font-weight: 600;
+  white-space: nowrap;
 }
 .sp-plan li {
   display: grid;
@@ -557,14 +561,24 @@
   justify-content: space-between;
   padding-top: calc(32 * var(--u));
   border-top: max(1px, 1 * var(--u)) solid var(--pistachio);
-  font-size: max(11px, 18 * var(--u));
-}
-.sp-legal p:first-child {
   font-size: max(11px, 19 * var(--u));
   font-weight: 600;
 }
-.sp-legal p:last-child {
-  padding-right: calc(64 * var(--u));
+
+.sp-legal a {
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.sp-legal a:hover {
+  color: inherit;
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline;
 }
 
 /* Alignment safeguards for desktop and fluid-width layouts. */
@@ -799,9 +813,6 @@
     margin-top: 32px;
     padding-top: 20px;
   }
-  .sp-legal p:last-child {
-    padding: 0;
-  }
 }
 
 /* Explore / in-progress page */
@@ -899,7 +910,7 @@
   .sp-kicker {
     padding-top: 112px !important;
   }
-  .sp-hands {
+  /* .sp-hands {
     top: 470px !important;
-  }
+  } */
 }
