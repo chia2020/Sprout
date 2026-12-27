@@ -323,11 +323,15 @@ export default function SproutLanding() {
             </nav>
             <div className="sp-legal">
               <p>© 2026 Sprout</p>
-              <p>
-                Contact us at{" "}
+              <p className="sp-contact">
+                <span>Contact us at</span>
                 <a href="mailto:sprout.desk.in@gmail.com">
                   sprout.desk.in@gmail.com
                 </a>
+                <span aria-hidden="true">·</span>
+                <a href="tel:+916378385478">+91 6378385478</a>
+                <span aria-hidden="true">·</span>
+                <a href="tel:+917666602408">+91 7666602408</a>
               </p>
             </div>
           </div>
